@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Photos are physical JPG (PNG only for transparency) files in `public/images/`, referenced as `/images/<name>`; never WEBP, Base64, `.asset.json` pointers or remote URLs. Why: the owner wants images committed with the code.
+- Business facts (phone, WhatsApp number, services, nav, Google profile link) live only in `src/lib/site.ts`. Why: one place to change contact data.
+- Each page section is its own component in `src/components/site/`; `src/routes/index.tsx` only composes them. Why: the owner asked for section components.
+- The decorative pipe is drawn by `Pipe` via `Shell`'s `pipe` prop (x in % of the shell, y as a CSS length from the section top). A section's first x must equal the previous section's last x. Why: the pipe must read as one continuous line.
+- Site copy is Brazilian Portuguese; never add commercial claims not in `src/lib/site.ts` or memory. Why: the owner forbids invented information.
+- Custom look comes from `@utility` classes and tokens in `src/styles.css`, not shadcn components. Why: the design must not look like a template.
